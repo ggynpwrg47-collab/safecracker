@@ -1,0 +1,172 @@
+/* Zwei Welten: Wer am Schloss sitzt, sieht Stahl. Wer die Akte hat, sieht Papier. */
+:root {
+  --steel: #20303a;
+  --plate: #30454f;
+  --edge: #6b8794;
+  --text: #f1f4ee;
+  --muted: #b9c8cc;
+  --brass: #e2ad45;
+  --ink: #1c2226;
+  --paper: #efdcae;
+  --sheet: #fbf3dc;
+  --red: #b3261e;
+  --rot: #d8372b; --blau: #2f7de0; --gelb: #f3c727; --grün: #2f9e5b; --weiß: #ffffff;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--steel);
+  color: var(--text);
+  font: 1.0625rem/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  touch-action: manipulation;
+}
+body.file { background: var(--paper); color: var(--ink); --muted: #5a4d2f; --edge: #a58a4e; --plate: var(--sheet); }
+#app {
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: max(16px, env(safe-area-inset-top)) 18px max(20px, env(safe-area-inset-bottom));
+}
+h1, h2, p { margin: 0; }
+h1 { font-size: 2.4rem; line-height: 1.05; letter-spacing: -.02em; }
+h1:focus, h2:focus { outline: none; }
+h2 { font-size: 1.35rem; line-height: 1.2; }
+.muted { color: var(--muted); }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
+.file :focus-visible { outline-color: var(--red); }
+
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; -webkit-user-select: none; user-select: none; }
+.btn {
+  width: 100%;
+  min-height: 54px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--brass);
+  color: var(--ink);
+  font-weight: 700;
+}
+.btn.plain { background: none; color: inherit; border: 2px solid var(--edge); }
+.btn:active { transform: translateY(1px); }
+button:disabled { opacity: .45; }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.push { margin-top: auto; }
+
+/* Start */
+.hero { display: block; width: min(62%, 230px); margin: 4px auto 0; }
+.level { display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; }
+.level span { font-weight: 400; }
+.join { display: flex; gap: 10px; }
+.join input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 54px;
+  padding: 0 14px;
+  border: 2px solid var(--edge);
+  border-radius: 10px;
+  background: var(--plate);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+.join .btn { flex: none; width: auto; }
+.join input::placeholder { color: var(--muted); opacity: .6; }
+.error { color: #ffb4a8; font-weight: 600; }
+.file .error { color: var(--red); }
+.notice { padding: 12px 14px; border-radius: 10px; background: var(--brass); color: var(--ink); }
+.code { font-size: 4.2rem; font-weight: 800; line-height: 1; letter-spacing: .12em; color: var(--brass); font-variant-numeric: tabular-nums; }
+.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; }
+
+/* Kopf im Spiel */
+.bar { display: flex; align-items: center; gap: 12px; }
+.bolts { display: flex; gap: 6px; flex: 1; }
+.bolts i { width: 14px; height: 14px; border: 2px solid var(--edge); border-radius: 50%; }
+.bolts .open { background: var(--edge); }
+.bolts .now { background: var(--brass); border-color: var(--brass); }
+.file .bolts .now { background: var(--red); border-color: var(--red); }
+.time { font-weight: 700; font-variant-numeric: tabular-nums; }
+.time.low { color: #ffb4a8; }
+.file .time.low { color: var(--red); }
+.close { width: 44px; height: 44px; margin: -6px -8px -6px 0; border: 0; background: none; font-size: 1.6rem; line-height: 1; }
+.panel { padding: 16px; border-radius: 14px; background: var(--plate); display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.file .panel { border-radius: 3px; box-shadow: 0 1px 0 #c9b27a, 0 6px 14px #6b531a30; }
+
+/* Zeichen, Tasten */
+.glyphs { display: flex; justify-content: center; gap: 8px; }
+.glyphs svg { flex: 0 1 76px; min-width: 0; }
+.glyph { display: block; width: 100%; fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.glyph .solid { fill: currentColor; stroke: none; }
+.table { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 10px; }
+.table div { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.table .glyph { width: 58px; }
+.table b { font-size: 1.6rem; }
+.slots { display: flex; justify-content: center; gap: 8px; min-height: 46px; }
+.slots b { width: 40px; border-bottom: 3px solid var(--edge); text-align: center; font-size: 1.8rem; line-height: 1.5; }
+.keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.keys button { min-height: 52px; border: 0; border-radius: 8px; background: var(--steel); font-size: 1.3rem; font-weight: 700; }
+.keys .ok { background: var(--brass); color: var(--ink); font-size: 1rem; }
+.keys .del { font-size: 1rem; }
+
+/* Drähte */
+.wires { display: grid; gap: 8px; }
+.wire { display: grid; grid-template-columns: 4.6em 1fr 1.4em; align-items: center; gap: 10px; min-height: 48px; padding: 0 12px; border: 0; border-radius: 8px; background: var(--steel); text-align: left; }
+.wire i { height: 10px; border-radius: 5px; background: var(--c); }
+ol.rules { margin: 0; padding-left: 1.5em; display: grid; gap: 12px; }
+.rules b { white-space: nowrap; }
+
+/* Zahlenlogik */
+.clue { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
+.clue > b { font-size: 1.7rem; letter-spacing: .16em; font-variant-numeric: tabular-nums; }
+
+/* Labyrinth */
+.maze { display: grid; grid-template-columns: 1.4em repeat(var(--n), 1fr); max-width: 340px; width: 100%; margin: 0 auto; text-align: center; font-weight: 600; }
+.maze span { display: grid; place-items: center; }
+.maze .cell { aspect-ratio: 1; border: 1px solid color-mix(in srgb, var(--edge) 45%, transparent); }
+.maze .seen { background: #ffffff1c; }
+.maze .cell i { width: 58%; aspect-ratio: 1; border-radius: 50%; background: var(--brass); }
+.maze .goal { box-shadow: inset 0 0 0 4px var(--text); }
+.maze .goal::before { content: "Ziel"; font-size: .75rem; grid-area: 1/1; }
+.maze .goal i { grid-area: 1/1; }
+.arrows { display: grid; grid-template: ". u ." 56px "l . r" 56px ". d ." 56px / 64px 64px 64px; justify-content: center; gap: 6px; }
+.arrows button { border: 0; border-radius: 10px; background: var(--steel); font-size: 1.5rem; }
+
+/* Lichter */
+.lights { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 8px; width: 100%; max-width: 250px; margin: 0 auto; }
+.lights > * { aspect-ratio: 1; padding: 0; border: 3px solid var(--edge); border-radius: 8px; background: transparent; }
+.lights .on { background: var(--brass); border-color: var(--brass); }
+.file .lights .on { background: var(--ink); border-color: var(--ink); }
+.lights.small { max-width: 132px; gap: 5px; }
+.lights.small > * { border-width: 2px; border-radius: 5px; }
+
+/* Drehrad */
+.dial { display: block; width: min(100%, 300px); margin: 0 auto; touch-action: none; cursor: grab; }
+.dial text { font: 700 11px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; fill: var(--text); }
+.row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px; }
+.row button { min-height: 54px; }
+.row .plain { padding: 0; font-size: 1.5rem; }
+.badge { justify-self: center; padding: 4px 16px; border: 2px solid var(--brass); border-radius: 6px; font-weight: 700; }
+.cards { display: grid; gap: 16px; }
+.cards ol { margin: 4px 0 0; padding-left: 1.4em; }
+.chip { display: inline-block; width: .8em; height: .8em; border: 1.5px solid currentColor; border-radius: 50%; background: var(--c); vertical-align: -.05em; }
+
+/* Kennwort, Ende */
+.words { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.words button { min-height: 48px; border: 2px solid var(--ink); border-radius: 6px; background: transparent; font-weight: 700; }
+.word { font-size: 3rem; font-weight: 800; line-height: 1.1; color: var(--brass); overflow-wrap: anywhere; }
+.center { flex: 1; display: grid; align-content: center; gap: 18px; }
+.door { transform-box: fill-box; transform-origin: left center; animation: swing 1.4s .3s cubic-bezier(.3,0,.2,1) both; }
+@keyframes swing { from { transform: none; } to { transform: scaleX(.16) skewY(-9deg); } }
+
+dialog { width: min(calc(100% - 36px), 380px); padding: 22px; border: 0; border-radius: 14px; background: var(--text); color: var(--ink); }
+dialog::backdrop { background: #0a1014b0; }
+dialog p { margin: 8px 0 18px; }
+dialog form { display: grid; gap: 10px; }
+@media (prefers-reduced-motion: reduce) { .door { animation-duration: .01s; } }

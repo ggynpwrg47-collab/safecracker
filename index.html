@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Safecracker</title>
+<meta name="description" content="Tresor-Rätsel für 2 Personen, nur mit Handys: Knackt gemeinsam den Tresor. Funktioniert auch ohne Internet.">
+<meta name="theme-color" content="#20303a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Safecracker">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app"></div>
+<dialog id="quit">
+  <h2>Tresor aufgeben?</h2>
+  <p>Euer Fortschritt geht auf diesem Handy verloren.</p>
+  <form method="dialog">
+    <button class="btn" value="no" autofocus>Weiterspielen</button>
+    <button class="btn plain" value="yes">Aufgeben</button>
+  </form>
+</dialog>
+<noscript>Bitte aktiviere JavaScript, um zu spielen.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
